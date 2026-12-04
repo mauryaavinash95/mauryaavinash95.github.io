@@ -1,0 +1,6 @@
+# Co-author home pages. Empty on purpose: no author names are linked in the paper lists.
+# To link a co-author everywhere they appear, add an entry keyed by the lower-cased last name:
+#
+# "lastname":
+#   - firstname: ["First", "F."]
+#     url: https://example.com/

@@ -1,0 +1,5 @@
+# Optional per-venue badge settings, keyed by the `abbr` field in papers.bib.
+# Example:
+# "HPDC":
+#   url: https://www.hpdc.org/
+#   color: "#00369f"

@@ -1,0 +1,5 @@
+---
+---
+{%- assign yy = entry.year | slice: 2, 2 -%}
+<span class="venue">{{ entry.abbr }} ’{{ yy }}</span>
+<span class="what"><a href="{{ '/publications/' | relative_url }}#{{ entry.key }}">{{ entry.title }}</a>{% if entry.note and entry.note != 'To appear' %} <span class="tag">{{ entry.note }}</span>{% endif %}</span>

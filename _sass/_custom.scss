@@ -1,0 +1,501 @@
+/*******************************************************************************
+ * Site-specific styles. Everything here is local to this site; the rest of the
+ * look comes from the al-folio theme gem.
+ ******************************************************************************/
+
+/* ---- Page background, accent color and figure tokens (light) ---- */
+:root {
+  --global-bg-color: #f4f5f7; /* soft grey page in place of the theme's pure white; cards and figure boxes stay white */
+  --global-theme-color: #1a5fb4;
+  --global-hover-color: #1a5fb4;
+
+  --fig-panel: #ffffff;
+  --fig-card: #ffffff; /* the figure's outer box */
+  --fig-frame: #7d838c; /* its border */
+  --fig-inset: #f4f5f7; /* boxes set into it */
+  --fig-ink: #191919;
+  --fig-ink-2: #666666;
+  --fig-grid: #e7e7e7;
+  --fig-axis: #c2c2c2;
+  --fig-border: rgba(11, 11, 11, 0.12);
+  --fig-accent-wash: rgba(26, 95, 180, 0.07);
+
+  /* research areas: fixed order, validated for color-blind separation in both themes */
+  --series-hpc: #257de0;
+  --series-training: #f47230;
+  --series-inference: #00b894;
+  --series-agents: #f2a600;
+}
+
+/* ---- Accent color and figure tokens (dark) ---- */
+html[data-theme="dark"] {
+  --global-theme-color: #6aabf1;
+  --global-hover-color: #6aabf1;
+
+  --fig-panel: #26272a;
+  --fig-card: #26272a;
+  --fig-frame: #8b9199;
+  --fig-inset: #1c1c1d;
+  --fig-ink: #efefef;
+  --fig-ink-2: #9c9c9c;
+  --fig-grid: #303030;
+  --fig-axis: #474747;
+  --fig-border: rgba(255, 255, 255, 0.14);
+  --fig-accent-wash: rgba(106, 171, 241, 0.1);
+
+  --series-hpc: #338ced;
+  --series-training: #e76624;
+  --series-inference: #00a888;
+  --series-agents: #d28e05;
+}
+
+/* ---- Reading size, page width and justified text ----
+   The page width itself is `max_width` in _config.yml. */
+@media (min-width: 641px) {
+  :root {
+    font-size: 18px; /* theme default is 16px; every size on the site scales from this */
+  }
+}
+
+@media (min-width: 992px) {
+  /* Running text is justified. Paper lists, figures, tables and cards keep a ragged right edge.
+     Phones and tablets are left alone, because narrow justified columns open wide gaps between words. */
+  .post article > p,
+  .post article > .clearfix > p,
+  .post article > ul > li,
+  .post article > ol > li,
+  .post .market-note p,
+  .post .news td {
+    text-align: justify;
+  }
+}
+
+/* Paper entries take the width the theme reserves for thumbnails, which this site does not use. */
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 {
+    flex: 0 0 83.333333%;
+    max-width: 83.333333%;
+  }
+}
+
+/* ---- Headings start with a capital letter ----
+   Our own headings and page titles are written that way. The theme writes "news" and
+   "selected publications" on the home page itself, in lowercase, so those are fixed here. */
+.post article > h2::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---- Home page: job-market note and honors ---- */
+.market-note {
+  border-left: 3px solid var(--global-theme-color);
+  background: var(--fig-accent-wash);
+  padding: 0.7rem 1rem;
+  margin: 0 0 1.2rem 0;
+  border-radius: 0 6px 6px 0;
+  display: flow-root; /* keeps the box clear of the floated photo */
+
+  p {
+    margin: 0;
+  }
+}
+
+.honors-list {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+  }
+
+  .yr {
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---- Publications: year headings ----
+   The theme draws the year in its divider color, which is too faint to read. */
+.publications h2.bibliography {
+  color: var(--global-text-color);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+/* ---- Publications: highlighted line (awards, adoption) and anchor targets ---- */
+.publications ol.bibliography li {
+  .periodical + .periodical {
+    color: var(--global-theme-color);
+    font-weight: 500;
+  }
+
+  div[id] {
+    scroll-margin-top: 90px;
+  }
+
+  div[id]:target {
+    background: var(--fig-accent-wash);
+    border-radius: 6px;
+    box-shadow: 0 0 0 8px var(--fig-accent-wash);
+  }
+}
+
+/* ---- Compact paper lists used on the research page ---- */
+ol.bibliography.brief-list,
+.brief-papers ol.bibliography {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.brief-papers {
+  margin: 0.4rem 0 1.4rem 0;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.18rem 0;
+    line-height: 1.35;
+  }
+
+  .venue {
+    flex: 0 0 5.8rem;
+    padding-top: 0.12rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--fig-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+    white-space: nowrap;
+  }
+}
+
+/* ---- Research figures: shared frame ---- */
+.rfig {
+  margin: 1.6rem 0 2rem 0;
+  color: var(--fig-ink);
+
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.86rem;
+    color: var(--fig-ink-2);
+    line-height: 1.4;
+  }
+
+  .rfig-title {
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: baseline;
+
+  &.hpc {
+    background: var(--series-hpc);
+  }
+  &.training {
+    background: var(--series-training);
+  }
+  &.inference {
+    background: var(--series-inference);
+  }
+  &.agents {
+    background: var(--series-agents);
+  }
+}
+
+/* ---- Figure 1: the stack and what we contribute at each tier ---- */
+.xstack {
+  container-type: inline-size;
+  border: 1.5px solid var(--fig-frame); /* one visible frame around the stack and our work */
+  border-radius: 10px;
+  background: var(--fig-card);
+  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+
+  .xs-head,
+  .xs-tier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .xs-tier {
+    border-top: 1px solid var(--fig-border);
+  }
+
+  /* right column: one continuous tinted band that runs through every tier */
+  .xs-head > div:last-child,
+  .xs-ours {
+    background: var(--fig-accent-wash);
+    border-left: 1px solid var(--fig-border);
+  }
+
+  .xs-head > div {
+    padding: 0.5rem 1rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fig-ink-2);
+  }
+
+  .xs-head > div:last-child {
+    color: var(--global-theme-color);
+    font-weight: 500;
+  }
+
+  .xs-what,
+  .xs-ours {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .xs-name,
+  .xs-verb {
+    font-weight: 500;
+    margin-bottom: 0.55rem;
+  }
+
+  .xs-verb {
+    color: var(--global-theme-color);
+
+    em {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--fig-ink-2);
+      margin-left: 0.45rem;
+    }
+  }
+
+  .xs-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4em;
+    height: 1.4em;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--global-theme-color);
+    color: var(--fig-card);
+    font-size: 0.74rem;
+    font-weight: 500;
+    vertical-align: 0.08em;
+  }
+
+  /* the two flows between tiers: knowledge down, feedback up */
+  .xs-flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 2.4rem;
+    padding: 0.45rem 1rem;
+    border-top: 1px solid var(--fig-border);
+    background: var(--fig-inset);
+    font-size: 0.8rem;
+    color: var(--fig-ink-2);
+
+    b {
+      font-weight: 500;
+      color: var(--fig-ink);
+    }
+
+    i {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--global-theme-color);
+      margin-right: 0.4rem;
+    }
+  }
+
+  .xs-boxes {
+    display: grid;
+    gap: 6px;
+
+    &.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &.five {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .box {
+    border: 1px solid var(--fig-border);
+    background: var(--fig-inset);
+    border-radius: 6px;
+    padding: 0.5rem 0.65rem;
+
+    b {
+      display: block;
+      font-weight: 500;
+    }
+    span {
+      font-size: 0.8rem;
+      color: var(--fig-ink-2);
+    }
+  }
+
+  .five .box {
+    text-align: center;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .xs-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    span {
+      border: 1px solid var(--fig-border);
+      background: var(--fig-inset);
+      border-radius: 999px;
+      padding: 0.22rem 0.7rem;
+      font-size: 0.84rem;
+    }
+  }
+
+  .xs-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--fig-ink-2);
+    border-top: 1px solid var(--fig-axis);
+    padding-top: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .xs-ours ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem 1.1rem;
+  }
+
+  .xs-ours li {
+    margin: 0;
+
+    b {
+      display: block;
+      font-weight: 500;
+    }
+    span {
+      font-size: 0.8rem;
+      color: var(--fig-ink-2);
+    }
+  }
+}
+
+/* When the figure itself is narrow (phones and narrow windows), each tier stacks:
+   what it contains first, our work under it. */
+@container (max-width: 900px) {
+  .xstack .xs-head {
+    display: none;
+  }
+  .xstack .xs-tier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xstack .xs-ours {
+    border-left: 0;
+    border-top: 1px dashed var(--fig-border);
+  }
+  .xstack .xs-boxes.two {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 700px) {
+  .xstack .xs-boxes.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 560px) {
+  .xstack .xs-ours ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xstack .xs-verb em {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+  .xstack .xs-boxes.five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .xstack .xs-flow {
+    justify-content: flex-start;
+  }
+}
+
+/* ---- Home page: thrust cards; talks page: dated list ---- */
+.thrusts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* one card per research area */
+  gap: 10px;
+  margin: 1rem 0 1.6rem 0;
+
+  a.thrust {
+    display: block;
+    border: 1px solid var(--fig-border);
+    border-radius: 8px;
+    padding: 0.75rem 0.85rem;
+    color: var(--global-text-color);
+    text-decoration: none;
+    background: var(--fig-panel);
+
+    b {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    span {
+      font-size: 0.86rem;
+      color: var(--fig-ink-2);
+      line-height: 1.35;
+      display: block;
+    }
+    &:hover {
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+.kv-list {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    padding: 0.3rem 0;
+  }
+  .when {
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 991px) {
+  .thrusts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .thrusts {
+    grid-template-columns: 1fr;
+  }
+}

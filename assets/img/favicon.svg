@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AM">
+  <!-- Site icon: the initials AM on the site's accent blue. The letters are drawn as strokes, so no font is needed. -->
+  <rect width="64" height="64" rx="14" fill="#1a5fb4"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 46 L18 18 L27 46"/>
+    <path d="M13.4 37 H22.6"/>
+    <path d="M37 46 V18 L46 32 L55 18 V46"/>
+  </g>
+</svg>

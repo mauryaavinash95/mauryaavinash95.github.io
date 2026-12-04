@@ -1,0 +1,85 @@
+{%- comment -%}
+  Figure: the research as a loop across the stack. Static content; edit the text here.
+  Left column: what each tier contains. Right column: our work at that tier (observe, decide, execute).
+  The strips between tiers are the two flows: knowledge down, feedback up.
+{%- endcomment -%}
+<figure class="rfig">
+  <div class="xstack">
+    <div class="xs-head">
+      <div>The stack</div>
+      <div>Our work</div>
+    </div>
+
+    <div class="xs-tier">
+      <div class="xs-what">
+        <div class="xs-name">Applications and workloads</div>
+        <div class="xs-boxes two">
+          <div class="box"><b>Training</b><span>optimizer state, gradients, checkpoints</span></div>
+          <div class="box"><b>Inference serving</b><span>KV caches, model weights</span></div>
+          <div class="box"><b>Agents</b><span>reasoning chains, tool outputs, artifacts</span></div>
+          <div class="box"><b>HPC simulations</b><span>snapshots of adjoint computations, surrogate models</span></div>
+        </div>
+      </div>
+      <div class="xs-ours">
+        <div class="xs-verb"><span class="xs-num">1</span>Observe <em>instrument and profile the workload to learn</em></div>
+        <ul>
+          <li><b>Lifecycle</b><span>when state is written, left unchanged and read again</span></li>
+          <li><b>Structure</b><span>how heterogeneous and fragmented its data structures are</span></li>
+          <li><b>Distribution</b><span>whether GPUs produce it independently and in equal volume</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xs-flow">
+      <span><i aria-hidden="true">&darr;</i><b>Knowledge flows down</b> as hints: immutable windows, restore order, expected sizes</span>
+    </div>
+
+    <div class="xs-tier">
+      <div class="xs-what">
+        <div class="xs-name">Frameworks and runtimes</div>
+        <div class="xs-pills">
+          <span>PyTorch</span><span>DeepSpeed</span><span>vLLM</span><span>agent runtimes</span><span>VELOC</span><span>simulation codes</span>
+        </div>
+      </div>
+      <div class="xs-ours">
+        <div class="xs-verb"><span class="xs-num">2</span>Decide <em>combine that knowledge with live hardware state</em></div>
+        <ul>
+          <li><b>Where</b><span>which tier holds each piece, and which path reaches it</span></li>
+          <li><b>When</b><span>move, prefetch, purge, promote and demote ahead of need</span></li>
+          <li><b>In what form</b><span>serialize, compress and coalesce heterogeneous objects</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xs-flow">
+      <span><i aria-hidden="true">&darr;</i><b>Decisions flow down</b>: a plan for every transfer</span>
+      <span><i aria-hidden="true">&uarr;</i><b>Feedback flows up</b>: link load, spare memory, bandwidth of each tier</span>
+    </div>
+
+    <div class="xs-tier">
+      <div class="xs-what">
+        <div class="xs-name">Memory and storage hierarchy</div>
+        <div class="xs-boxes five">
+          <div class="box"><b>GPU memory</b></div>
+          <div class="box"><b>Host DRAM</b></div>
+          <div class="box"><b>CXL memory</b></div>
+          <div class="box"><b>Local NVMe</b></div>
+          <div class="box"><b>Parallel file system</b></div>
+        </div>
+        <div class="xs-scale"><span>fast, scarce</span><span>slow, plentiful</span></div>
+      </div>
+      <div class="xs-ours">
+        <div class="xs-verb"><span class="xs-num">3</span>Execute <em>carry out each decision as fast as the hardware allows</em></div>
+        <ul>
+          <li><b>Pinned buffers</b><span>allocate and pin once, then reuse across transfers</span></li>
+          <li><b>Multi-path transfers</b><span>several tiers at once, down the hierarchy and across it</span></li>
+          <li><b>Aggregated writes</b><span>coalesce small writes and align them to the file system</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    Knowledge about the workload flows down the stack and feedback about the hardware flows up. The runtime in the middle
+    turns both into decisions about where each piece of state lives, when it moves and in what form.
+  </figcaption>
+</figure>
