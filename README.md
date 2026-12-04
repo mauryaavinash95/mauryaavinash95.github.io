@@ -70,19 +70,27 @@ After a fresh clone, run `/opt/homebrew/bin/bundle config set --local path vendo
 
 ## Publishing
 
-1. Commit and push to `master`. The "Deploy site" workflow builds the site and pushes the result to the `gh-pages` branch.
-2. Once, in the repository settings under **Pages**, set the source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
-   Make sure the **Custom domain** field is empty for now. The old site set it to `avinashmaurya.com`,
-   and while that is set, `mauryaavinash95.github.io` redirects to the Google Sites page.
-3. If the workflow fails with a permission error, set **Actions > General > Workflow permissions** to "Read and write permissions".
+Commit and push to `master`. The "Deploy site" workflow builds the site and pushes the result to the `gh-pages` branch,
+and GitHub Pages serves that branch (repository settings under **Pages**: **Deploy from a branch**, `gh-pages`, `/ (root)`).
+The new version is live a few minutes after the push.
 
-## Pointing avinashmaurya.com here
+GitHub cannot build this site from `master` by itself, because its built-in Jekyll does not support the theme.
+If a deploy fails, the run under the **Actions** tab shows which step failed. If it reports a permission error,
+set **Actions > General > Workflow permissions** to "Read and write permissions".
 
-1. Add a file named `CNAME` at the repository root containing one line: `www.avinashmaurya.com`.
-2. In `_config.yml`, set `url: https://www.avinashmaurya.com`.
-3. At the DNS provider, point the `www` CNAME record to `mauryaavinash95.github.io`. For the bare domain, add A records for
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`.
-4. In the repository settings under **Pages**, enter the custom domain and turn on **Enforce HTTPS** once the certificate is issued.
+## The custom domain
+
+The site is served at <https://avinashmaurya.com>. Three things keep that working:
+
+1. The `CNAME` file at the repository root contains `avinashmaurya.com`. It has to stay in the repository: every deploy
+   rewrites the `gh-pages` branch, and without the file GitHub forgets the domain.
+2. `url` in `_config.yml` is `https://avinashmaurya.com`.
+3. At the DNS provider (BigRock), the bare domain has A records for `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153` and `185.199.111.153`, and `www` is a CNAME to `mauryaavinash95.github.io`.
+   Domain Forwarding at BigRock must stay off, because it replaces those A records.
+
+In the repository settings under **Pages**, the custom domain reads `avinashmaurya.com` and **Enforce HTTPS** is ticked.
+To go back to `mauryaavinash95.github.io`, delete `CNAME`, restore `url` and clear the custom domain field.
 
 ## Local changes on top of the theme
 
