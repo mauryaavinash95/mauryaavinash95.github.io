@@ -49,14 +49,9 @@ html[data-theme="dark"] {
   --series-agents: #d28e05;
 }
 
-/* ---- Reading size, page width and justified text ----
-   The page width itself is `max_width` in _config.yml. */
-@media (min-width: 641px) {
-  :root {
-    font-size: 18px; /* theme default is 16px; every size on the site scales from this */
-  }
-}
-
+/* ---- Page width and justified text ----
+   The page width itself is `max_width` in _config.yml. Text is at the theme's 16px; to change it,
+   set `font-size` on `:root` here, and every size on the site scales with it. */
 @media (min-width: 992px) {
   /* Running text is justified. Paper lists, figures, tables and cards keep a ragged right edge.
      Phones and tablets are left alone, because narrow justified columns open wide gaps between words. */
