@@ -19,6 +19,7 @@
   --fig-axis: #c2c2c2;
   --fig-border: rgba(11, 11, 11, 0.12);
   --fig-accent-wash: rgba(26, 95, 180, 0.07);
+  --fig-compute: rgba(26, 95, 180, 0.16); /* tiers that also compute, in the topology figure */
 
   /* research areas: fixed order, validated for color-blind separation in both themes */
   --series-hpc: #257de0;
@@ -42,6 +43,7 @@ html[data-theme="dark"] {
   --fig-axis: #474747;
   --fig-border: rgba(255, 255, 255, 0.14);
   --fig-accent-wash: rgba(106, 171, 241, 0.1);
+  --fig-compute: rgba(106, 171, 241, 0.24);
 
   --series-hpc: #338ced;
   --series-training: #e76624;
@@ -382,6 +384,16 @@ ol.bibliography.brief-list,
     gap: 0.6rem 1.1rem;
   }
 
+  .xs-ours ul.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xs-note {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--fig-ink-2);
+  }
+
   .xs-ours li {
     margin: 0;
 
@@ -421,7 +433,8 @@ ol.bibliography.brief-list,
 }
 
 @container (max-width: 560px) {
-  .xstack .xs-ours ul {
+  .xstack .xs-ours ul,
+  .xstack .xs-ours ul.four {
     grid-template-columns: minmax(0, 1fr);
   }
   .xstack .xs-verb em {
@@ -433,6 +446,177 @@ ol.bibliography.brief-list,
   }
   .xstack .xs-flow {
     justify-content: flex-start;
+  }
+}
+
+/* ---- Figure 2: the machine as a graph of tiers, and the three flows of state over it ---- */
+.topo {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  border: 1.5px solid var(--fig-frame);
+  border-radius: 10px;
+  background: var(--fig-card);
+  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+
+  .topo-graph,
+  .topo-flows {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .topo-flows {
+    background: var(--fig-accent-wash);
+    border-left: 1px solid var(--fig-border);
+  }
+
+  .topo-title {
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto;
+    font-family: inherit;
+  }
+
+  .t-links line {
+    stroke: var(--fig-frame);
+    stroke-width: 1.4;
+
+    &.direct {
+      stroke-dasharray: 5 3.5;
+    }
+  }
+
+  .t-labels text {
+    font-size: 10.5px;
+    fill: var(--fig-ink-2);
+  }
+
+  .t-node {
+    rect {
+      fill: var(--fig-inset);
+      stroke: var(--fig-frame);
+      stroke-width: 1;
+    }
+
+    &.compute rect {
+      fill: var(--fig-compute);
+      stroke: var(--global-theme-color);
+    }
+
+    text {
+      text-anchor: middle;
+    }
+
+    .n {
+      font-size: 13px;
+      font-weight: 500;
+      fill: var(--fig-ink);
+    }
+
+    .a {
+      font-size: 10.5px;
+      fill: var(--fig-ink-2);
+    }
+  }
+
+  .topo-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 1.2rem;
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--fig-ink-2);
+
+    i {
+      display: inline-block;
+      width: 1.5em;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .k-compute {
+      height: 0.8em;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 3px;
+      background: var(--fig-compute);
+    }
+
+    .k-direct {
+      border-top: 1.5px dashed var(--fig-frame);
+    }
+  }
+
+  .topo-flows ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  .topo-flows li {
+    margin: 0;
+  }
+
+  .f-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.1rem;
+
+    b {
+      font-weight: 500;
+      margin-right: 0.6rem;
+    }
+  }
+
+  .xs-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 1.4em;
+    height: 1.4em;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--global-theme-color);
+    color: var(--fig-card);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .f-route {
+    font-size: 0.82rem;
+    color: var(--global-theme-color);
+  }
+
+  .topo-flows p {
+    margin: 0.2rem 0 0 1.75rem;
+    font-size: 0.82rem;
+    color: var(--fig-ink-2);
+    text-align: left;
+  }
+}
+
+/* On a narrow window the flows go under the graph. */
+@media (max-width: 860px) {
+  .topo {
+    grid-template-columns: minmax(0, 1fr);
+
+    .topo-flows {
+      border-left: 0;
+      border-top: 1px dashed var(--fig-border);
+    }
   }
 }
 

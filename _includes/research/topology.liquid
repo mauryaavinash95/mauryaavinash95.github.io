@@ -1,0 +1,101 @@
+{%- comment -%}
+  Figure: the machine as a graph of tiers and links, and the three flows of state over it.
+  Static content; edit the text here. Left: the graph (tiers that also compute are tinted, links that
+  bypass host memory are dashed). Right: each flow with its source, its sink and what limits it.
+{%- endcomment -%}
+<figure class="rfig">
+  <div class="topo">
+    <div class="topo-graph">
+      <div class="topo-title">The machine: tiers and the links between them</div>
+      <svg viewBox="0 0 380 258" role="img" aria-labelledby="topo-desc">
+        <desc id="topo-desc">
+          Six tiers joined by links. GPU memory connects to peer GPUs over NVLink, to host DRAM over PCIe, and
+          directly to local NVMe and the parallel file system. Host DRAM connects to peer GPUs, CXL memory, local
+          NVMe and, over the network, the parallel file system. Peer GPUs, GPU memory and host DRAM also compute.
+        </desc>
+        <g class="t-links">
+          <line x1="83" y1="52" x2="83" y2="100" />
+          <line x1="297" y1="52" x2="297" y2="100" />
+          <line x1="158" y1="123" x2="222" y2="123" />
+          <line x1="158" y1="44" x2="222" y2="106" />
+          <line x1="297" y1="146" x2="297" y2="206" />
+          <line x1="222" y1="140" x2="158" y2="212" />
+          <line class="direct" x1="83" y1="146" x2="83" y2="206" />
+          <line class="direct" x1="158" y1="140" x2="222" y2="212" />
+        </g>
+        <g class="t-labels">
+          <text x="90" y="80">NVLink</text>
+          <text x="304" y="80">CXL</text>
+          <text x="190" y="116" text-anchor="middle">PCIe</text>
+          <text x="304" y="180">network</text>
+          <text x="90" y="180">GPU-direct</text>
+        </g>
+        <g class="t-node compute">
+          <rect x="8" y="6" width="150" height="46" rx="6" />
+          <text class="n" x="83" y="26">Peer GPUs</text>
+          <text class="a" x="83" y="42">spare memory</text>
+        </g>
+        <g class="t-node">
+          <rect x="222" y="6" width="150" height="46" rx="6" />
+          <text class="n" x="297" y="26">CXL memory</text>
+          <text class="a" x="297" y="42">expansion</text>
+        </g>
+        <g class="t-node compute">
+          <rect x="8" y="100" width="150" height="46" rx="6" />
+          <text class="n" x="83" y="120">GPU memory</text>
+          <text class="a" x="83" y="136">scarce</text>
+        </g>
+        <g class="t-node compute">
+          <rect x="222" y="100" width="150" height="46" rx="6" />
+          <text class="n" x="297" y="120">Host DRAM</text>
+          <text class="a" x="297" y="136">larger</text>
+        </g>
+        <g class="t-node">
+          <rect x="8" y="206" width="150" height="46" rx="6" />
+          <text class="n" x="83" y="226">Local NVMe</text>
+          <text class="a" x="83" y="242">large, per node</text>
+        </g>
+        <g class="t-node">
+          <rect x="222" y="206" width="150" height="46" rx="6" />
+          <text class="n" x="297" y="226">Parallel file system</text>
+          <text class="a" x="297" y="242">largest, durable, shared</text>
+        </g>
+      </svg>
+      <div class="topo-key">
+        <span><i class="k-compute" aria-hidden="true"></i>tier that also computes</span>
+        <span><i class="k-direct" aria-hidden="true"></i>link that bypasses host DRAM</span>
+      </div>
+    </div>
+
+    <div class="topo-flows">
+      <div class="topo-title">State: three flows over the graph</div>
+      <ol>
+        <li>
+          <div class="f-head"><span class="xs-num">1</span><b>Capture</b><span class="f-route">GPU memory &rarr; durable storage</span></div>
+          <p>
+            A checkpoint of a training run or a simulation. The copy must not stall the application, so it is taken
+            while the state is immutable and drains to storage in the background.
+          </p>
+        </li>
+        <li>
+          <div class="f-head"><span class="xs-num">2</span><b>Return</b><span class="f-route">storage &rarr; GPU memory</span></div>
+          <p>
+            A checkpoint that an adjoint computation reads back, or the KV cache of a reused prefix. The application
+            waits for it, so it is prefetched in the order it will be needed, or read from several tiers at once.
+          </p>
+        </li>
+        <li>
+          <div class="f-head"><span class="xs-num">3</span><b>Round trip</b><span class="f-route">GPU memory &rarr; lower tier &rarr; GPU memory</span></div>
+          <p>
+            Optimizer state that does not fit beside the model. It leaves and returns in every iteration, so
+            transfers overlap with computation and are split across paths in proportion to their bandwidth.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <figcaption>
+    Every tier has a capacity and every link a bandwidth. The source and the sink of a flow change with the workload;
+    the graph it crosses does not.
+  </figcaption>
+</figure>

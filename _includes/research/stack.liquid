@@ -32,6 +32,7 @@
 
     <div class="xs-flow">
       <span><i aria-hidden="true">&darr;</i><b>Knowledge flows down</b> as hints: immutable windows, restore order, expected sizes</span>
+      <span><i aria-hidden="true">&uarr;</i><b>Feedback flows up</b> to the scheduler: what the tiers can sustain</span>
     </div>
 
     <div class="xs-tier">
@@ -43,10 +44,11 @@
       </div>
       <div class="xs-ours">
         <div class="xs-verb"><span class="xs-num">2</span>Decide <em>combine that knowledge with live hardware state</em></div>
-        <ul>
-          <li><b>Where</b><span>which tier holds each piece, and which path reaches it</span></li>
+        <ul class="four">
           <li><b>When</b><span>move, prefetch, purge, promote and demote ahead of need</span></li>
+          <li><b>Where</b><span>which tier holds each piece, and which path reaches it</span></li>
           <li><b>In what form</b><span>serialize, compress and coalesce heterogeneous objects</span></li>
+          <li><b>What computes on it</b><span>the GPU or the CPU, whichever is beside the state and free</span></li>
         </ul>
       </div>
     </div>
@@ -58,7 +60,7 @@
 
     <div class="xs-tier">
       <div class="xs-what">
-        <div class="xs-name">Memory and storage hierarchy</div>
+        <div class="xs-name">Memory and storage tiers</div>
         <div class="xs-boxes five">
           <div class="box"><b>GPU memory</b></div>
           <div class="box"><b>Host DRAM</b></div>
@@ -67,6 +69,7 @@
           <div class="box"><b>Parallel file system</b></div>
         </div>
         <div class="xs-scale"><span>fast, scarce</span><span>slow, plentiful</span></div>
+        <div class="xs-note">The tiers are connected as a graph, drawn in the next figure.</div>
       </div>
       <div class="xs-ours">
         <div class="xs-verb"><span class="xs-num">3</span>Execute <em>carry out each decision as fast as the hardware allows</em></div>
@@ -80,6 +83,6 @@
   </div>
   <figcaption>
     Knowledge about the workload flows down the stack and feedback about the hardware flows up. The runtime in the middle
-    turns both into decisions about where each piece of state lives, when it moves and in what form.
+    turns both into decisions about when each piece of state moves, where it lives, in what form and what computes on it.
   </figcaption>
 </figure>

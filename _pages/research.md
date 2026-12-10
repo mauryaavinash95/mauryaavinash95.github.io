@@ -7,13 +7,21 @@ nav: true
 nav_order: 1
 ---
 
-**Large-scale AI and HPC applications are memory-constrained: they produce more state than their accelerators can hold.** State here means everything an application produces as it runs, intermediate or final (optimizer state and checkpoints, key-value (KV) caches, agent memory, simulation snapshots), as distinct from its input data. The result is the memory walls and I/O bottlenecks that now limit how large a model a cluster can train, how many users it can serve and how often a simulation can checkpoint. Managing this state means deciding where each piece lives, when it moves and in what form.
+**Large-scale AI and HPC workloads are increasingly limited by their state, not by their compute.** Accelerator compute has outgrown the memory beside it and the links that feed it. State is what an application holds and produces as it runs: the data structures of its runtime (the parameters and optimizer state of a model in training), the intermediate data it produces and later consumes (the key-value (KV) caches of inference, the snapshots of an adjoint computation), and the data it persists (checkpoints, the memory of an agent). This state outgrows accelerator memory or must outlive it, so it moves across memory, interconnects and storage. When the application and the system do not manage it together, the job slows and the hardware idles: training that offloads optimizer state to an SSD can run 170× slower (SC'25), and the standard PyTorch checkpoint path uses about a tenth of its node's write bandwidth (TPDS'26).
 
-**Our work closes a loop of knowledge, decisions, and feedback across applications, runtimes, and the memory and storage hierarchy.** Applications know when state will change and when it will be read again. Hardware knows which links are saturated and where memory is spare. The runtime takes the first as hints and the second as feedback, and turns both into I/O decisions, so applications run on the memory and storage a cluster already has.
+**We build runtimes that manage this state through co-design between the application and the machine.** The knowledge needed to manage state is split in two. The application and its framework know the _execution pattern_: when each piece of state is needed and on which device, when it is immutable, in what order it returns, and what is cheaper to recompute than to keep. The runtime knows the _machine_: which tiers have spare capacity, which links are saturated and which processors are idle. The application passes its pattern as hints, or the runtime observes and predicts it. The runtime then decides online **when** state moves, **where** it lives, **in what form** and **what computes on it**, and tells the framework's scheduler what the tiers can sustain, so that it orders, batches and admits work accordingly.
 
 {% include research/stack.liquid %}
 
-These runtimes live inside production frameworks (DeepSpeed, PyTorch and vLLM), are evaluated on leadership-class machines and are released as open source.
+These runtimes extend production software (DeepSpeed, PyTorch, vLLM, LMCache and VELOC), are evaluated on leadership-class machines and are released as open source.
+
+## Memory topology
+
+**The machine is a graph of tiers, not a single hierarchy, and every movement of state is a flow over it.** Each tier has a capacity, a durability and sometimes a processor. Each link has a bandwidth, shared with whatever else is using it. Each flow has a source, a sink and a deadline, and these depend on the workload: a checkpoint leaves the GPU for durable storage, a cached prefix returns from storage to the GPU, and offloaded optimizer state makes the round trip in every iteration.
+
+{% include research/topology.liquid %}
+
+A flow is limited by the narrowest link on its path, unless it is split across paths. Our runtimes therefore lend a full GPU the spare memory of its peers, on a schedule cast as a minimum-cost flow problem (MASCOTS'21). They split offloaded state between local NVMe and the parallel file system in proportion to the bandwidth of each (SC'25), and they read a reused KV cache from every tier at once, at the combined bandwidth of all of them (SIGMETRICS'27).
 
 ## Research areas
 
@@ -63,6 +71,14 @@ These runtimes live inside production frameworks (DeepSpeed, PyTorch and vLLM), 
 {% bibliography --query @*[area=hpc] --template brief --group_by none %}
 </div>
 
+## Looking ahead
+
+Each system above manages one kind of state for one kind of workload. The goal is a generalized and extensible state runtime: workloads declare the semantics of their state once, and the runtime manages it on a graph of tiers that extends from one node to a facility.
+
+- **One object model for application state.** Each piece of state declares when it is immutable, how long it lives and how often it is reused, whether it can be recomputed and at what cost, and what its copies must preserve. A scheduler then arbitrates bandwidth and capacity among checkpoints, offloaded state, KV caches and agent memory, and chooses between keeping state and recomputing it.
+- **Scaling the graph out.** GPUs now read and write storage directly, exchange data with remote GPUs and share pooled memory over CXL. Placement extends from one node to the cluster: a GPU short of memory borrows from a peer on another node, and chunk sizes and paths are chosen online from measured models of the links.
+- **Resilience, elasticity and power as properties of the runtime.** When state is managed, a job can shrink, pause, move and recover without restarting. This includes recovery without rollback, in which only state that cannot be regenerated is persisted, and training and serving that adapt to power caps.
+
 ## Software
 
 - **DataStates-LLM**: [code](https://github.com/DataStates/datastates-llm), [DeepSpeed pull request #7166](https://github.com/deepspeedai/DeepSpeed/pull/7166) and [DeepSpeed tutorial](https://www.deepspeed.ai/tutorials/datastates-async-checkpointing/).
@@ -72,6 +88,6 @@ These runtimes live inside production frameworks (DeepSpeed, PyTorch and vLLM), 
 
 ## Projects
 
-- **Dispatchable Data Centers** (DOE Genesis Mission, selected July 2026). I work on the malleability research direction.
+- **Dispatchable Data Centers** (DOE Genesis Mission, selected July 2026). I work on the research direction on I/O management and malleability.
 - **Scientific Data Management and Visualization to Advance AI for Science** (DOE ASCR, Argonne). I lead the design, architecture, and development of the caching and asynchronous I/O pipelines for memory that AI agents share and reuse.
 - **Multi-GPU Memory Management for Collaborative Data Caching** (Argonne JLSE testbed). Project lead; runtimes that let GPUs pool spare memory, evaluated on NVIDIA, AMD and Intel GPUs.
