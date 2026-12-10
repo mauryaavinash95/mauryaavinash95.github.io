@@ -35,7 +35,7 @@ These runtimes live inside production frameworks (DeepSpeed, PyTorch and vLLM), 
 
 **The KV-cache memory a request will need can be predicted, which allows scheduling that avoids overflow.** PKAS admits requests by their predicted KV-cache memory, reaching up to 7.34× higher throughput and 8× lower latency than state-of-the-art scheduling (HPDC'26).
 
-**One NVMe drive serves every KV-cache retrieval while the parallel file system sits idle, which allows retrieval at their combined bandwidth.** KVStream keeps each chunk of a reused prefix on every tier and lets each tier claim the next unread chunks once it is free. It gives up to 1.49× higher offline throughput than LMCache and up to 6.1× lower mean time to first token under bursty arrivals (arXiv preprint).
+**One NVMe drive serves every KV-cache retrieval while the parallel file system sits idle, which allows retrieval at their combined bandwidth.** KVStream keeps each chunk of a reused prefix on every tier and lets each tier claim the next unread chunks once it is free. It gives up to 1.49× higher offline throughput than LMCache and up to 6.1× lower mean time to first token under bursty arrivals (SIGMETRICS'27).
 
 **The parallelism strategy decides how much GPU memory is stranded.** Across models from 8 to 671 billion parameters, data parallelism fragments the KV cache and throttles throughput early, and tensor parallelism recovers the stranded memory (ISCA'26, Industry Track). An earlier study characterizes KV caching under concurrent requests (IPDPS'25).
 

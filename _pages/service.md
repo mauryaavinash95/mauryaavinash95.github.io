@@ -33,6 +33,7 @@ nav_order: 5
 - IEEE Transactions on Parallel and Distributed Systems (TPDS), 2024 to present: 13 manuscripts.
 - IEEE Transactions on Computers (TC), 2025 to present.
 - ACM Transactions on Architecture and Code Optimization (TACO), 2025 to present.
+- IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026 to present.
 
 ## Other
 

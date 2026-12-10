@@ -8,6 +8,19 @@
 %   selected  {true} shows the paper on the home page
 %   doi, arxiv, hal, html, pdf, code, website, slides, video, poster: link buttons
 
+@article{maurya2026kvstream,
+  abbr = {SIGMETRICS},
+  title = {KVStream: Adaptive Parallel Storage Management for KV Caching in Large-Scale LLM Serving},
+  author = {Maurya, Avinash and Mobin, Jaiaid and Ye, Jie and Rafique, M. Mustafa and Cappello, Franck and Nicolae, Bogdan},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS)},
+  year = {2027},
+  note = {To appear},
+  arxiv = {2610.31827},
+  selected = {true},
+  area = {inference},
+  bibtex_show = {true},
+}
+
 @inproceedings{mahila2026discover,
   abbr = {EMNLP},
   title = {Discover, Then Diversify: Phase-Aware Control of Tree-of-Thought Search},
@@ -174,17 +187,6 @@
   area = {training},
   bibtex_show = {true},
   abstract = {As LLMs and foundation models scale, checkpoint/restore has become a critical pattern for training and inference. With 3D parallelism (tensor, pipeline, data), checkpointing involves many processes, each managing numerous tensors of varying shapes and sizes, that must be persisted frequently to stable storage (e.g., parallel file systems). This turns checkpoint/restore into a big-data I/O problem characterized by volume, variety, and velocity. The workflow must traverse the full storage stack – from GPU memory through host memory and local storage to external repositories – whose tiers differ by orders of magnitude in performance, creating bottlenecks under concurrency even with asynchronous flush/prefetch. Kernel-accelerated I/O libraries such as liburing may mitigate these issues versus POSIX, but their effectiveness for LLM checkpointing remains underexplored. We develop microbenchmarks to quantify trade-offs when using liburing, evaluating how aggregation, alignment, and I/O coalescing interact under buffered and direct I/O. We find that uncoalesced small-buffer operations halve throughput relative to synthetic workloads, while file system-aware aggregation restores bandwidth and reduces metadata overhead. Compared to state-of-the-art LLM checkpointing engines, our approach achieves up to 3.9× higher write throughput than DataStates-LLM and 7.6× higher than TorchSnapshot. These results highlight the need for aggregation and coalescing strategies that align with modern file systems and I/O backends.},
-}
-
-@unpublished{maurya2026kvstream,
-  abbr = {Preprint},
-  title = {KVStream: Adaptive Parallel Storage Management for KV Caching in Large-Scale LLM Serving},
-  author = {Maurya, Avinash and Mobin, Jaiaid and Ye, Jie and Rafique, M. Mustafa and Cappello, Franck and Nicolae, Bogdan},
-  year = {2026},
-  arxiv = {2610.31827},
-  selected = {true},
-  area = {inference},
-  bibtex_show = {true},
 }
 
 @inproceedings{maurya2025mlpoffload,
